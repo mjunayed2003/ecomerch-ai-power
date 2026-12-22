@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Build outputs
+dist/
+**/dist/
+.next/
+**/.next/
+out/
+build/
+
+# Prisma generated
+backend/generated/prisma
+
+# Logs & misc
+*.log
+.DS_Store
+*.tsbuildinfo
+coverage/

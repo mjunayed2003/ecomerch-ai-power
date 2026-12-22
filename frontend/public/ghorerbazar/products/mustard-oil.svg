@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <rect width="400" height="400" rx="24" fill="#FFFDF8"/>
+  <ellipse cx="200" cy="352" rx="95" ry="16" fill="#E5DEC9" opacity="0.7"/>
+  <!-- Bottle Neck & Cap -->
+  <rect x="176" y="54" width="48" height="24" rx="6" fill="#041F1E"/>
+  <path d="M180 78h40l8 54h-56l8-54z" fill="#FDE047"/>
+  <!-- Bottle Body -->
+  <rect x="134" y="128" width="132" height="214" rx="28" fill="url(#oilGrad)"/>
+  <rect x="150" y="148" width="18" height="170" rx="9" fill="#FEF9C3" opacity="0.55"/>
+  <!-- Organic Label -->
+  <rect x="142" y="188" width="116" height="92" rx="10" fill="#FFFFFF" stroke="#F48721" stroke-width="3"/>
+  <circle cx="200" cy="218" r="16" fill="#FACC15"/>
+  <circle cx="200" cy="218" r="7" fill="#F48721"/>
+  <rect x="162" y="246" width="76" height="8" rx="4" fill="#222831"/>
+  <rect x="174" y="260" width="52" height="6" rx="3" fill="#34BE82"/>
+  <!-- Mustard Flowers -->
+  <circle cx="98" cy="316" r="14" fill="#FACC15"/>
+  <circle cx="116" cy="328" r="12" fill="#EAB308"/>
+  <circle cx="300" cy="318" r="14" fill="#FACC15"/>
+  <path d="M90 338c20-6 36-4 50 4" stroke="#34BE82" stroke-width="5" stroke-linecap="round"/>
+  <defs>
+    <linearGradient id="oilGrad" x1="134" y1="128" x2="266" y2="342" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FDE047"/>
+      <stop offset="0.5" stop-color="#EAB308"/>
+      <stop offset="1" stop-color="#CA8A04"/>
+    </linearGradient>
+  </defs>
+</svg>

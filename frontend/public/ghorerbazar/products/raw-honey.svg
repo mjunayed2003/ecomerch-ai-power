@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <rect width="400" height="400" rx="24" fill="#FFFDF8"/>
+  <ellipse cx="200" cy="348" rx="108" ry="18" fill="#E8DCC8" opacity="0.65"/>
+  <!-- Jar Body -->
+  <rect x="115" y="128" width="170" height="205" rx="34" fill="#D97706"/>
+  <rect x="125" y="138" width="150" height="185" rx="26" fill="url(#honeyGrad)"/>
+  <!-- Honey Shine -->
+  <rect x="138" y="154" width="22" height="145" rx="11" fill="#FDE68A" opacity="0.5"/>
+  <!-- Neck & Lid -->
+  <rect x="142" y="96" width="116" height="36" rx="10" fill="#B45309"/>
+  <rect x="134" y="76" width="132" height="28" rx="10" fill="#222831"/>
+  <rect x="142" y="81" width="116" height="8" rx="4" fill="#4B5563" opacity="0.5"/>
+  <!-- Label -->
+  <rect x="130" y="185" width="140" height="86" rx="12" fill="#FFFBEB" stroke="#F48721" stroke-width="3"/>
+  <path d="M200 198l12 7v14l-12 7-12-7v-14l12-7z" fill="#F48721"/>
+  <rect x="155" y="236" width="90" height="8" rx="4" fill="#222831"/>
+  <rect x="168" y="250" width="64" height="6" rx="3" fill="#34BE82"/>
+  <!-- Honey Dipper -->
+  <line x1="286" y1="112" x2="332" y2="66" stroke="#92400E" stroke-width="10" stroke-linecap="round"/>
+  <ellipse cx="276" cy="122" rx="18" ry="22" transform="rotate(-45 276 122)" fill="#B45309"/>
+  <path d="M264 134c0 16 14 26 14 38 0 6-5 10-10 10s-10-4-10-10c0-12 6-22 6-38z" fill="#F59E0B"/>
+  <defs>
+    <linearGradient id="honeyGrad" x1="125" y1="138" x2="275" y2="323" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F59E0B"/>
+      <stop offset="0.55" stop-color="#D97706"/>
+      <stop offset="1" stop-color="#92400E"/>
+    </linearGradient>
+  </defs>
+</svg>

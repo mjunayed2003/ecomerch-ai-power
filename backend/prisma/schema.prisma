@@ -1,0 +1,139 @@
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["postgresqlExtensions"]
+}
+
+datasource db {
+  provider   = "postgresql"
+  extensions = [vector]
+}
+
+enum Role {
+  ADMIN
+  AGENT
+  CUSTOMER
+}
+
+enum OrderStatus {
+  PENDING_CONFIRMATION
+  AI_CONFIRMED
+  HUMAN_CONFIRMED
+  SHIPPED
+  DELIVERED
+  CANCELLED
+  RETURNED
+  UNREACHABLE
+}
+
+enum ChatMode {
+  AI
+  HUMAN
+}
+
+model User {
+  id           String        @id @default(uuid())
+  name         String
+  phone        String        @unique
+  email        String?       @unique
+  password     String?
+  role         Role          @default(CUSTOMER)
+  isOnline     Boolean       @default(false) // হিউম্যান এজেন্ট অনলাইনে আছে কিনা
+  sipExtension String?       // WebRTC কল ট্রান্সফারের জন্য
+  orders       Order[]
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+}
+
+model Product {
+  id          String      @id @default(uuid())
+  name        String
+  slug        String      @unique
+  description String?
+  price       Float
+  costPrice   Float       @default(0) // Profit & Loss হিসাবের জন্য
+  stockQty    Int         @default(0)
+  batchNo     String?
+  expiryDate  DateTime?
+  isCombo     Boolean     @default(false)
+  imageUrl    String?
+  orderItems  OrderItem[]
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+}
+
+model Order {
+  id              String       @id @default(uuid())
+  orderNumber     String       @unique
+  customerName    String
+  customerPhone   String
+  shippingAddress String
+  totalAmount     Float
+  deliveryCharge  Float        @default(0)
+  status          OrderStatus  @default(PENDING_CONFIRMATION)
+  fraudRiskScore  Int          @default(0) // 0-100 (কুরিয়ার হিস্ট্রি অনুযায়ী)
+  courierName     String?      // Steadfast, Pathao, RedX
+  trackingCode    String?
+  note            String?
+  userId          String?
+  user            User?        @relation(fields: [userId], references: [id])
+  items           OrderItem[]
+  callLogs        AICallLog[]
+  createdAt       DateTime     @default(now())
+  updatedAt       DateTime     @updatedAt
+}
+
+model OrderItem {
+  id        String  @id @default(uuid())
+  orderId   String
+  order     Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId String
+  product   Product @relation(fields: [productId], references: [id])
+  quantity  Int
+  unitPrice Float
+}
+
+model IncompleteOrder {
+  id              String   @id @default(uuid())
+  customerName    String?
+  customerPhone   String
+  shippingAddress String?
+  cartItemsJson   Json
+  isRecovered     Boolean  @default(false)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+model AICallLog {
+  id                   String   @id @default(uuid())
+  orderId              String
+  order                Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  amberitCallId        String?
+  status               String   // INITIATED, ANSWERED, NO_ANSWER, TRANSFERRED, COMPLETED
+  audioUrl             String?
+  transcriptBn         String?
+  summary              String?
+  transferredToAgentId String?
+  durationSeconds      Int      @default(0)
+  createdAt            DateTime @default(now())
+}
+
+model ChatSession {
+  id              String   @id @default(uuid())
+  channel         String   // WEB, MESSENGER, WHATSAPP, INSTAGRAM
+  customerRef     String   // ফোন নম্বর বা PSID
+  mode            ChatMode @default(AI)
+  assignedAgentId String?
+  messagesJson    Json     @default("[]")
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+model AIKnowledgeBase {
+  id         String                      @id @default(uuid())
+  question   String
+  answer     String
+  embedding  Unsupported("vector(1536)")? // RAG ভেক্টর সার্চের জন্য
+  source     String                      @default("MANUAL") // MANUAL বা AUTO_RECHARGE
+  approvedBy String?
+  createdAt  DateTime                    @default(now())
+}

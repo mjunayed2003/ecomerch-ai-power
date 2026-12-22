@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+:root {
+  --background: #fbf9f5;
+  --foreground: #222831;
+  --brand-orange: #f48721;
+  --brand-orange-hover: #df7513;
+  --brand-dark: #041f1e;
+  --brand-lime: #bfdb38;
+  --brand-emerald: #34be82;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: "Open Sans", "Hind Siliguri", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+html,
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: "Open Sans", "Hind Siliguri", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Ghorer Bazar Swiper Pagination Dots */
+.gb-swiper {
+  padding-bottom: 34px !important;
+}
+
+.gb-swiper .swiper-pagination {
+  bottom: 2px !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.gb-swiper .swiper-pagination-bullet {
+  width: 8px;
+  height: 8px;
+  margin: 0 !important;
+  background: transparent;
+  border: 1.5px solid #f48721;
+  opacity: 1;
+  border-radius: 9999px;
+  transition: all 0.25s ease;
+}
+
+.gb-swiper .swiper-pagination-bullet-active {
+  width: 18px;
+  background: #f48721;
+  border-color: #f48721;
+}
+
+/* Hero Banner bottom-left dots */
+.hero-swiper .swiper-pagination {
+  bottom: 14px !important;
+  left: 20px !important;
+  width: auto !important;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hero-swiper .swiper-pagination-bullet {
+  width: 8px;
+  height: 8px;
+  margin: 0 !important;
+  background: rgba(255, 255, 255, 0.85);
+  opacity: 1;
+}
+
+.hero-swiper .swiper-pagination-bullet-active {
+  background: #f48721;
+}

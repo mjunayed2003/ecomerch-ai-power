@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <rect width="400" height="400" rx="24" fill="#FFFDF8"/>
+  <ellipse cx="200" cy="342" rx="122" ry="18" fill="#E8D8C3" opacity="0.7"/>
+  <!-- Bottom Patali Gurr Disc -->
+  <ellipse cx="195" cy="296" rx="108" ry="34" fill="#92400E"/>
+  <ellipse cx="195" cy="282" rx="108" ry="34" fill="#B45309"/>
+  <!-- Middle Patali Disc -->
+  <ellipse cx="195" cy="242" rx="96" ry="30" fill="#9A3412"/>
+  <ellipse cx="195" cy="228" rx="96" ry="30" fill="#C2410C"/>
+  <!-- Top Patali Disc -->
+  <ellipse cx="195" cy="188" rx="82" ry="26" fill="#B45309"/>
+  <ellipse cx="195" cy="176" rx="82" ry="26" fill="#D97706"/>
+  <ellipse cx="182" cy="170" rx="34" ry="9" fill="#FDE68A" opacity="0.35"/>
+  <!-- Palm Leaf Garnish -->
+  <path d="M254 134c26-18 52-12 62 10-26 12-48 8-62-10z" fill="#34BE82"/>
+</svg>
