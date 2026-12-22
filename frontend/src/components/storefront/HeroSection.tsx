@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import type { Swiper as SwiperInstance } from 'swiper';
 import { Autoplay, Pagination } from 'swiper/modules';
@@ -37,42 +37,64 @@ const SLIDES = [
 
 export function HeroSection({ onSelectCategory }: HeroSectionProps) {
   const swiperRef = useRef<SwiperInstance | null>(null);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    const id = requestAnimationFrame(() => setMounted(true));
+    return () => cancelAnimationFrame(id);
+  }, []);
 
   return (
     <section className="max-w-[1280px] mx-auto px-4 sm:px-6 pt-5">
       <div className="grid lg:grid-cols-12 gap-5">
         {/* Left 8-col Main Hero Swiper */}
         <div className="lg:col-span-8 relative overflow-hidden rounded-lg bg-[#123326] aspect-[977/388] group shadow-xs">
-          <Swiper
-            onSwiper={(swiper) => {
-              swiperRef.current = swiper;
-            }}
-            modules={[Autoplay, Pagination]}
-            autoplay={{ delay: 5000, disableOnInteraction: false }}
-            pagination={{ clickable: true }}
-            loop
-            grabCursor
-            speed={550}
-            className="h-full w-full hero-swiper"
-          >
-            {SLIDES.map((slide) => (
-              <SwiperSlide key={slide.id} className="h-full w-full">
-                <button
-                  type="button"
-                  onClick={() => onSelectCategory(slide.category)}
-                  className="block h-full w-full cursor-pointer"
-                  aria-label={slide.alt}
-                >
-                  <img
-                    src={slide.image}
-                    alt={slide.alt}
-                    draggable={false}
-                    className="h-full w-full object-cover"
-                  />
-                </button>
-              </SwiperSlide>
-            ))}
-          </Swiper>
+          {mounted ? (
+            <Swiper
+              onSwiper={(swiper) => {
+                swiperRef.current = swiper;
+              }}
+              modules={[Autoplay, Pagination]}
+              autoplay={{ delay: 5000, disableOnInteraction: false }}
+              pagination={{ clickable: true }}
+              loop
+              grabCursor
+              speed={550}
+              className="h-full w-full hero-swiper"
+            >
+              {SLIDES.map((slide) => (
+                <SwiperSlide key={slide.id} className="h-full w-full">
+                  <button
+                    type="button"
+                    onClick={() => onSelectCategory(slide.category)}
+                    className="block h-full w-full cursor-pointer"
+                    aria-label={slide.alt}
+                  >
+                    <img
+                      src={slide.image}
+                      alt={slide.alt}
+                      draggable={false}
+                      className="h-full w-full object-cover"
+                    />
+                  </button>
+                </SwiperSlide>
+              ))}
+            </Swiper>
+          ) : (
+            <button
+              type="button"
+              onClick={() => onSelectCategory(SLIDES[0].category)}
+              className="block h-full w-full cursor-pointer"
+              aria-label={SLIDES[0].alt}
+            >
+              <img
+                src={SLIDES[0].image}
+                alt={SLIDES[0].alt}
+                draggable={false}
+                className="h-full w-full object-cover"
+              />
+            </button>
+          )}
 
           {/* Hover Prev / Next Arrows */}
           <button

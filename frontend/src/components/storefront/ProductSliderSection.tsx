@@ -17,6 +17,7 @@ import 'swiper/css';
 import 'swiper/css/pagination';
 import type { CartItem, Product } from '@/lib/api';
 import { resolveProductImage } from './catalog';
+import { ClientOnly } from './ClientOnly';
 
 interface ProductSliderSectionProps {
   id?: string;
@@ -179,33 +180,35 @@ export function ProductSliderSection({
             <ChevronLeft className="h-5 w-5" />
           </button>
 
-          <Swiper
-            onSwiper={(swiper) => {
-              swiperRef.current = swiper;
-            }}
-            modules={[Pagination, Mousewheel]}
-            pagination={{ clickable: true }}
-            mousewheel={{ forceToAxis: true }}
-            simulateTouch
-            grabCursor
-            speed={550}
-            threshold={5}
-            spaceBetween={16}
-            slidesPerView={2}
-            slidesPerGroup={1}
-            breakpoints={{
-              640: { slidesPerView: 3 },
-              900: { slidesPerView: 4 },
-              1140: { slidesPerView: 5 },
-            }}
-            className="gb-swiper"
-          >
-            {products.map((product, idx) => (
-              <SwiperSlide key={product.id} className="!h-auto">
-                {renderCard(product, idx)}
-              </SwiperSlide>
-            ))}
-          </Swiper>
+          <ClientOnly>
+            <Swiper
+              onSwiper={(swiper) => {
+                swiperRef.current = swiper;
+              }}
+              modules={[Pagination, Mousewheel]}
+              pagination={{ clickable: true }}
+              mousewheel={{ forceToAxis: true }}
+              simulateTouch
+              grabCursor
+              speed={550}
+              threshold={5}
+              spaceBetween={16}
+              slidesPerView={2}
+              slidesPerGroup={1}
+              breakpoints={{
+                640: { slidesPerView: 3 },
+                900: { slidesPerView: 4 },
+                1140: { slidesPerView: 5 },
+              }}
+              className="gb-swiper"
+            >
+              {products.map((product, idx) => (
+                <SwiperSlide key={product.id} className="!h-auto">
+                  {renderCard(product, idx)}
+                </SwiperSlide>
+              ))}
+            </Swiper>
+          </ClientOnly>
 
           <button
             type="button"
